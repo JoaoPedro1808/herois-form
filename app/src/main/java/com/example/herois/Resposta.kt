@@ -1,6 +1,7 @@
 package com.example.herois
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -17,6 +18,7 @@ class Resposta : AppCompatActivity() {
 
         val tvRespostaFinal = findViewById<TextView>(R.id.tvRespostaFinal)
         val btReafazer = findViewById<Button>(R.id.btRefazer)
+        val btRepositorio = findViewById<Button>(R.id.btRepositorio)
         val ivHeroisResposta = findViewById<ImageView>(R.id.ivHeroisResposta)
 
         val respostaFormulario1 = intent.getBooleanExtra("valor1", false)
@@ -52,6 +54,12 @@ class Resposta : AppCompatActivity() {
         btReafazer.setOnClickListener {
             val refazer = Intent(this, MainActivity::class.java)
             startActivity(refazer)
+        }
+
+        btRepositorio.setOnClickListener {
+            val repositorio = Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://github.com/JoaoPedro1808/herois-form"))
+            startActivity(repositorio)
         }
     }
 }
