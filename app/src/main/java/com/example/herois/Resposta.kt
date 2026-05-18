@@ -3,6 +3,7 @@ package com.example.herois
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -12,9 +13,13 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class Resposta : AppCompatActivity() {
+
+    private val TAG1 = "Resposta"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_resposta)
+        Log.d(TAG1, "Oncreate Chamado")
 
         val tvRespostaFinal = findViewById<TextView>(R.id.tvRespostaFinal)
         val btReafazer = findViewById<Button>(R.id.btRefazer)
@@ -61,5 +66,20 @@ class Resposta : AppCompatActivity() {
             Uri.parse("https://github.com/JoaoPedro1808/herois-form"))
             startActivity(repositorio)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG1, "OnStart Chamado")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG1, "OnResume Chamado")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Log.d(TAG1, "OnPause Chamado")
     }
 }
